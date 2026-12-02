@@ -4,6 +4,8 @@ from fastapi import HTTPException
 from app.ai_service import ErrorServicioIA, extraer_factura
 from app.schemas import RespuestaExtraccion, SolicitudExtraccion
 
+from app.validaciones import nivel_confianza, revisar_factura
+
 app = FastAPI(
     title="Extractor de datos de facturas/recibos",
     description="Convierte texto desordenados en datos estructurados usando AI",
@@ -22,4 +24,11 @@ async def extraer(solicitud: SolicitudExtraccion):
         factura = await extraer_factura(solicitud.texto)
     except ErrorServicioIA as e:
         raise HTTPException(status_code=e.status_code, detail=str(e))
-    return RespuestaExtraccion(exito=True, datos=factura)
+    advertencias = revisar_factura(factura)
+    confianza = nivel_confianza(len(advertencias))
+    return RespuestaExtraccion(
+        exito=True,
+        datos=factura,
+        advertencias=advertencias,
+        confianza=confianza
+    )

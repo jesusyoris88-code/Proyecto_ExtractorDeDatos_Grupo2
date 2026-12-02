@@ -32,3 +32,5 @@ class Factura(BaseModel):
 class RespuestaExtraccion(BaseModel):
     exito: bool
     datos: Factura
+    advertencias: list[str] = Field(default_factory=list)
+    confianza: str = Field(description="alta, media o baja segun las revisiones")
