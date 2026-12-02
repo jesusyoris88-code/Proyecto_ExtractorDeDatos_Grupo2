@@ -25,8 +25,13 @@ API construida con **FastAPI** que recibe el texto desordenado de un correo de c
 
 ## Configuración
 
-Copia la plantilla de variables de entorno (en Windows: `copy .env.example .env`):
+Copia la plantilla de variables de entorno:
 
+En windows
+```bash
+copy .env.example .env
+```
+En linux
 ```bash
 cp .env.example .env
 ```
@@ -43,9 +48,18 @@ El archivo `.env` está en el `.gitignore`, así que la clave nunca se sube al r
 
 ## Ejecutar en local
 
+En windows
 ```bash
 python -m venv venv
-source venv/bin/activate        # En Windows: venv\Scripts\activate
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+En linux
+
+```bash
+python -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
@@ -74,6 +88,11 @@ docker rm mi-servidor-ia
 | POST | `/extraer` | Extrae los datos estructurados de un recibo |
 
 ### Ejemplo
+
+Ejemplo de una factura:
+```bash
+Gracias por tu compra en TechStore Online el 12 de noviembre de 2026. 2 x Audifonos Bluetooth $25.00 c/u. Total: $50.00 USD
+```
 
 ```bash
 curl -X POST http://127.0.0.1:8000/extraer \
