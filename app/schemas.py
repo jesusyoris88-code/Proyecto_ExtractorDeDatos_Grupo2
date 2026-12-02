@@ -31,4 +31,4 @@ class Factura(BaseModel):
 
 class RespuestaExtraccion(BaseModel):
     exito: bool
-    factura: Factura
+    datos: Factura
